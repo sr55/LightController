@@ -77,6 +77,8 @@ namespace LightController.Win.Demo.LightModes.Patterns
                     return PickRedYellow();
                 case 6:
                     return PickWarmWhite();
+                case 7:
+                    return PickRedGreen();
             }
 
             return off;
@@ -109,6 +111,23 @@ namespace LightController.Win.Demo.LightModes.Patterns
                     return blue;
                 case 2:
                     return coolWhite;
+            }
+
+            return off;
+        }
+
+        private static Led PickRedGreen()
+        {
+            Random rnd = new Random();
+
+            int randomNumber = rnd.Next(1, 3);
+
+            switch (randomNumber)
+            {
+                case 1:
+                    return red;
+                case 2:
+                    return green;
             }
 
             return off;
