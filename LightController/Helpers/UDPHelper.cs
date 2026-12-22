@@ -17,21 +17,20 @@ namespace LightController.Helpers
     {
         public static void SendFrame(LoginResponse auth, byte[] frame, string ipAddress, int port, bool isDebugMode)
         {
-            UdpClient udpClient = new UdpClient(ipAddress, port);
+            using (UdpClient udpClient = new UdpClient(ipAddress, port))
+            {
+                SendFrame(udpClient, frame, isDebugMode);
+            }
+        }
 
+        public static void SendFrame(UdpClient udpClient, byte[] frame, bool isDebugMode)
+        {
             if (isDebugMode)
             {
                 ConsoleOutput.WriteLine(HexDump.Write(frame), ConsoleColor.White);
             }
 
-            try
-            {
-                udpClient.Send(frame, frame.Length);
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e.ToString());
-            }
+            udpClient.Send(frame, frame.Length);
         }
     }
 }

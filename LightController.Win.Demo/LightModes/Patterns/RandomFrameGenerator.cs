@@ -49,13 +49,14 @@ namespace LightController.Win.Demo.LightModes.Patterns
 
         public static HashSet<int> RandomLeds(int ledsToTurnOn, int ledCount)
         {
-            Random rnd = new Random();
-            HashSet<int> ledIndexes = new HashSet<int>();
+            if (ledCount < 0) throw new ArgumentOutOfRangeException(nameof(ledCount));
+            if (ledsToTurnOn < 0 || ledsToTurnOn > ledCount) throw new ArgumentOutOfRangeException(nameof(ledsToTurnOn));
 
-            while (ledIndexes.Count != ledsToTurnOn)
+            HashSet<int> ledIndexes = new HashSet<int>();
+            for (int i = ledCount - ledsToTurnOn; i < ledCount; i++)
             {
-                int randomNumber = rnd.Next(1, ledCount + 1);
-                ledIndexes.Add(randomNumber);
+                int index = Random.Shared.Next(i + 1);
+                if (!ledIndexes.Add(index)) ledIndexes.Add(i);
             }
 
             return ledIndexes;

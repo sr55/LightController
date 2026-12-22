@@ -27,9 +27,15 @@ namespace LightController.Win.Demo.Services.Config.Model
         public int Mode { get; set; }
 
         public bool SendHttpFrames { get; set; }
+        public int UdpFrameIntervalMs { get; set; } = 80;
+        public int UdpProtocolVersion { get; set; } = 1;
 
         public bool DebugMode { get; set; }
-        public string MusicFile { get; set; }
-        public string CarolPatternFile { get; set; }
+        public bool AutoDetectScenes { get; set; }
+        public double SceneDetectionSensitivity { get; set; } = 1.0;
+        public double BeatsPerMinute { get; set; }
+        public double BeatOffsetSeconds { get; set; }
+        public double EffectIntensity { get; set; } = 1.25;
+        public int LedPercentage { get; set; } = 85;
     }
 }

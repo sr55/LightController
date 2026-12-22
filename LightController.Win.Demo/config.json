@@ -3,8 +3,14 @@
   "IsRGBWSet": true,
   "LedCount": 250,
   "Mode": 1,
-  "SendHttpFrames": true,
+  "SendHttpFrames": false,
+  "UdpFrameIntervalMs": 30,
+  "UdpProtocolVersion": 3,
   "DebugMode": false,
-  "MusicFile": "carol2.wav",
-  "CarolPatternFile":  "carol2.txt"
+  "AutoDetectScenes": true,
+  "SceneDetectionSensitivity": 10.0,
+  "BeatsPerMinute": 0,
+  "BeatOffsetSeconds": 0,
+  "EffectIntensity": 1.5,
+  "LedPercentage": 85
 }

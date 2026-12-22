@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+﻿using LightController.Win.Demo.LightModes.Patterns;
 
 namespace LightController.Win.Demo.LightModes.Model
 {
@@ -7,5 +7,7 @@ namespace LightController.Win.Demo.LightModes.Model
         public double TimeCode { get; set; }
         public int Mode { get; set; }
         public int? IntensityOverride { get; set; }
+        public int? LedPercentageOverride { get; set; }
+        public MusicEffect Effect { get; set; }
     }
 }

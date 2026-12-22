@@ -9,7 +9,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using System.Threading.Tasks;
 using LightController.API;
 using LightController.API.FrameData;
@@ -44,14 +43,18 @@ namespace LightController.Win.Demo.LightModes
             }
         }
 
-        public async Task Run(LoginResponse authResponse, bool isDebugMode)
+        public async Task Run(LoginResponse authResponse, bool isDebugMode, int udpFrameIntervalMs = 80)
         {
+            if (udpFrameIntervalMs <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(udpFrameIntervalMs), "UDP frame interval must be positive.");
+            }
 
             for (int i = 0; i < this.ledCount; i++)
             {
                 List<Led> letSet = this.BuildFrame(i);
                 this.realTime.SendFrame(authResponse, letSet, isDebugMode, i);
-                Thread.Sleep(20);
+                await Task.Delay(udpFrameIntervalMs);
             }
         }
 
