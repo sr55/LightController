@@ -7,31 +7,26 @@ on:
     branches: [ main ]
 
 jobs:
+
   build:
 
-    runs-on: windows-2022
+    runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Setup .NET
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 6.0.x
+        dotnet-version: 10.0.x
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore LightController.sln
     - name: Build
-      run: dotnet build --no-restore
-  
-    
-    - name: Upload Library
-      uses: actions/upload-artifact@v2
+      run: dotnet build LightController.sln --no-restore --configuration Release
+    - name: Publish Demo Project
+      run: dotnet publish LightController.Win.Demo/LightController.Win.Demo.csproj --no-restore --no-build --configuration Release --output publish
+    - name: Upload binaries
+      uses: actions/upload-artifact@v7
       with:
-        name: LightController.API
-        path: LightController/bin/Debug
-
-    - name: Upload Demo Project
-      uses: actions/upload-artifact@v2
-      with:
-        name: LightController.Win.Demo
-        path: LightController.Win.Demo/bin/Debug
-    
+        name: LightController
+        path: publish/
+        archive: false
