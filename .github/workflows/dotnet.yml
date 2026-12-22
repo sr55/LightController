@@ -19,14 +19,17 @@ jobs:
       with:
         dotnet-version: 10.0.x
     - name: Restore dependencies
-      run: dotnet restore LightController.sln
+      run: dotnet restore LightController.sln -r win-x64
     - name: Build
       run: dotnet build LightController.sln --no-restore --configuration Release
     - name: Publish Demo Project
-      run: dotnet publish LightController.Win.Demo/LightController.Win.Demo.csproj --no-restore --no-build --configuration Release --output publish
+      run: dotnet publish LightController.Win.Demo/LightController.Win.Demo.csproj --no-restore --configuration Release --runtime win-x64 --self-contained true --output publish -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+    - name: Create ZIP package
+      shell: pwsh
+      run: Compress-Archive -Path publish/* -DestinationPath LightController.zip -Force
     - name: Upload binaries
       uses: actions/upload-artifact@v7
       with:
         name: LightController
-        path: publish/
+        path: LightController.zip
         archive: false
